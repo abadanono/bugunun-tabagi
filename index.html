@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Bugünün tabağı</title>
+<meta name="claude:search" content="Günde iki öğün için kalori ve gram hesaplayan, kilo takibi yapan Türkçe telefon sayfası. Kahvaltı ve akşam yemeği seçeneği seçilir, gramlar hedefe göre ayarlanır, yenenler işaretlenir, kilo grafiğe eklenir. Yumurta sarısı zemin üzerinde çizilmiş bir tabak. Diyet, öğün planı, kalori sayacı, kilo takibi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tabağım">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151d0e);--ink:light-dark(#1c2a10,#f4f1dc);--soft:light-dark(#5a6650,#b4bfa3);--line:light-dark(#dfe3d6,#36452a);--hero:light-dark(#ffcb2e,#26361a);--ring:light-dark(#fff1bd,#3a4d29);--on:light-dark(#d62f2f,#ffcb2e);--plate:light-dark(#2f4a1e,#46692e);--rim:light-dark(#3d5e28,#547c39);--btn:light-dark(#1c2a10,#ffcb2e);--btnt:light-dark(#fff,#1c2a10);--warn:light-dark(#fde3dc,#4a231b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Gabarito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:32px;font-weight:800}h2{font-size:28px;font-weight:800}
+p{margin:0}small{font-size:14px;color:var(--soft)}
+.band{padding:24px max(5vw,16px)}.in{max-width:1080px;margin:auto}
+#hero{background:var(--hero)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+#plate{display:block;width:min(100%,340px);margin:auto}
+.nums{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:flex-end}
+.big{font-size:52px;font-weight:800}.nums .big+span{display:block}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px}
+button{cursor:pointer;font-weight:600}
+button.go{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+#hero button:not(.go){background:transparent;border-color:currentColor}
+:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1 1 auto;padding:8px;font-size:15px}
+.seg [aria-pressed=true],#hero .seg [aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+button:disabled{opacity:.45;cursor:default}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+li small{display:block}li b{white-space:nowrap}
+li label{display:flex;align-items:center;gap:4px}li input{width:76px;text-align:right;font-weight:600}
+.stackv{display:grid;gap:16px;align-content:start}
+.note{background:var(--warn);padding:12px 14px;border-radius:12px}
+.f{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.f label{display:grid;gap:4px;font-weight:600}.f .w{grid-column:1/-1}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1 1 90px;width:0}
+#kilo{background:light-dark(#2f4a1e,#0e140a);color:#f7f5e3;--soft:#c9d6b4;--line:#587a40;--bg:transparent;--btn:#ffcb2e;--btnt:#1c2a10;--on:#ffcb2e}
+#chart{display:block;width:100%;height:260px}
+#chart text{font:600 13px Figtree,sans-serif;fill:#f7f5e3}
+#wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#wk button{display:flex;flex-direction:column;justify-content:flex-end;height:130px;padding:6px 2px;font-size:13px;align-items:center;gap:4px}
+#wk i{display:block;width:60%;background:var(--on);border-radius:5px 5px 0 0}
+#wk [aria-pressed=true]{border-color:var(--ink);border-width:2.5px}
+textarea{width:100%;min-height:80px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+@media(min-width:720px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px}#plate{width:100%;max-width:440px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="yumurta"><path d="M-38-6C-40-34-8-44 14-36S44-4 34 18 4 40-14 32-36 16-38-6Z" fill="#fffdf3"/><circle r="15" fill="#ffb703"/><circle cx="-5" cy="-5" r="4" fill="#ffe49a"/></g>
+<g id="avokado"><path id="av" d="M0-52C18-52 22-26 30-4S24 44 0 44-40 20-30-4-18-52 0-52Z" fill="#86a832"/><use href="#av" transform="scale(.84)" style="fill:#e9ee9b"/><path d="M0-44C15-44 18-22 25-3S20 37 0 37-34 17-25-3-15-44 0-44Z" fill="#e9ee9b"/><circle cy="13" r="15" fill="#7a4a21"/><circle cx="-5" cy="8" r="4" fill="#b37a45"/></g>
+<g id="ekmek"><path d="M-36-28C-52-50-20-56 0-52S52-50 36-28V34Q36 42 28 42H-28Q-36 42-36 34Z" fill="#94581f"/><path d="M-29-26C-42-42-16-47 0-44S42-42 29-26V29Q29 35 23 35H-23Q-29 35-29 29Z" fill="#dfab68"/><path d="M-14-20h4M8-8h4M-10 8h4M12 20h4M-18 22h4" stroke="#94581f" stroke-width="3" stroke-linecap="round"/></g>
+<g id="labne"><circle r="29" fill="#d62f2f"/><circle r="23" fill="#fffaf0"/><path d="M-12 2C-12-14 12-14 12 0S-5 10-5 1" fill="none" stroke="#e2d8bd" stroke-width="4" stroke-linecap="round"/></g>
+<g id="suzme"><path d="M-28-12H24V18H-28Z" fill="#fffaf0"/><path d="M-28-12-18-22H34L24-12Z" fill="#fff"/><path d="M24-12 34-22V8L24 18Z" fill="#ddd3b8"/></g>
+<g id="kasar"><path d="M-30-8H22V10H-30Z" fill="#ffd45e"/><path d="M-30-8-18-20H34L22-8Z" fill="#ffe390"/><path d="M22-8 34-20V-2L22 10Z" fill="#dba52c"/></g>
+<g id="marul"><path d="M-34 10C-46-6-26-14-28-26S-6-30 0-38 20-26 28-26 26-6 38 0 18 16 14 26-12 20-18 28-26 18-34 10Z" fill="#a9d548"/><path d="M-20 16Q0 0 18-18M0 0-10-18M4-4 20 2" fill="none" stroke="#e0f2a5" stroke-width="3" stroke-linecap="round"/></g>
+<g id="roka"><path d="M0 40V0C-14 6-20-4-12-10-24-14-16-28-8-24-10-40 10-40 8-24 18-28 24-14 12-10 20-4 14 6 0 0" fill="#6fb52c" stroke="#8fd046" stroke-width="3"/></g>
+<g id="lavas"><rect x="-70" y="-24" width="140" height="48" rx="22" fill="#e6bd7e"/><path d="M-60 12Q0 26 62 10" stroke="#c08f4b" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#a86c2c"><ellipse cx="-30" cy="-6" rx="9" ry="5"/><ellipse cx="8" cy="4" rx="7" ry="4"/><ellipse cx="36" cy="-9" rx="8" ry="4"/></g><ellipse cx="-64" rx="11" ry="20" fill="#a86c2c"/><ellipse cx="-65" rx="7" ry="14" fill="#a9d548"/></g>
+<g id="pankek"><g fill="#a9652a"><ellipse cy="26" rx="74" ry="30"/><ellipse cy="8" rx="74" ry="30"/><ellipse cy="-10" rx="74" ry="30"/></g><g fill="#eab667"><ellipse cy="20" rx="72" ry="26"/><ellipse cy="2" rx="72" ry="26"/><ellipse cy="-16" rx="72" ry="26"/></g><path d="M-44-20C-30-38 34-38 46-20 54-6 40 0 38 14 36 24 28 22 28 10 26-2 0 0-8 2-14 14-24 12-24 0-40-2-50-10-44-20Z" fill="#f59f0a"/></g>
+<g id="muz"><circle r="16" fill="#f0cf5a"/><circle r="13" fill="#fff3c4"/><path d="M0-5V0L-4 4M0 0 4 4" stroke="#b98d33" stroke-width="2" fill="none"/></g>
+<g id="makarna" fill="none" stroke-linecap="round" stroke-width="8"><g stroke="#a96f2e"><ellipse rx="56" ry="38"/><ellipse rx="40" ry="48" transform="rotate(50)"/><path d="M-60 14Q-20 50 30 40"/></g><g stroke="#dda656"><ellipse rx="48" ry="28" transform="rotate(-20)"/><ellipse rx="34" ry="22" transform="rotate(30)"/><path d="M-50-20Q0-54 44-18M-20 4Q4-18 22 8"/></g></g>
+<g id="tavuk"><path d="M-50 8C-56-22-20-40 14-34S62-8 50 14 12 34-10 32-46 30-50 8Z" fill="#b8692a"/><path d="M-44 2C-48-22-18-34 12-29S54-8 44 9 10 25-10 24-40 20-44 2Z" fill="#eaa75c"/><path d="M-26-20-14 20M-4-28 8 22M20-24 30 14" stroke="#8a4a1a" stroke-width="5" stroke-linecap="round"/></g>
+<g id="kiyma"><g fill="#6d3419"><circle cx="-28" cy="8" r="17"/><circle cx="-4" cy="18" r="17"/><circle cx="24" cy="10" r="17"/><circle cx="-14" cy="-14" r="17"/><circle cx="14" cy="-14" r="17"/></g><g fill="#a65a30"><circle cx="-31" cy="4" r="10"/><circle cx="-6" cy="13" r="10"/><circle cx="21" cy="5" r="10"/><circle cx="-17" cy="-19" r="10"/><circle cx="11" cy="-19" r="10"/></g></g>
+<g id="et"><g fill="#5f2c17"><rect x="-44" y="-10" width="40" height="34" rx="8"/><rect x="2" y="-4" width="42" height="34" rx="8"/><rect x="-22" y="-38" width="40" height="34" rx="8"/></g><g fill="#a35233"><rect x="-41" y="-10" width="34" height="22" rx="7"/><rect x="5" y="-4" width="36" height="22" rx="7"/><rect x="-19" y="-38" width="34" height="22" rx="7"/></g></g>
+<g id="misir" fill="#ffd23f"><circle cx="-22" r="8"/><circle cx="-8" cy="-12" r="8"/><circle cx="-6" cy="8" r="8"/><circle cx="10" cy="-3" r="8"/><circle cx="22" cy="-14" r="8"/><circle cx="24" cy="9" r="8"/><circle cx="6" cy="20" r="8"/></g>
+<g id="domates"><circle r="22" fill="#d62f2f"/><circle r="17" fill="#f2695c"/><path d="M0-15V15M-13-8 13 8M13-8-13 8" stroke="#d62f2f" stroke-width="4"/></g>
+<g id="salatalik"><circle r="19" fill="#5f9a2b"/><circle r="15" fill="#dff0b0"/><g fill="#a9cf68"><circle cx="-5" cy="-4" r="2.5"/><circle cx="5" cy="-4" r="2.5"/><circle cy="6" r="2.5"/></g></g>
+<g id="sogan" fill="none" stroke="#e7b3da" stroke-width="4"><ellipse rx="20" ry="14"/><ellipse rx="11" ry="7"/></g>
+</defs></svg>
+
+<div class="band" id="hero"><div class="in stackv">
+<div class="top"><h1 id="ttl">Bugünün tabağı</h1><button id="meb" type="button">Bilgilerim</button></div>
+<div class="two">
+<svg id="plate" viewBox="0 0 320 320" role="img" aria-label="Seçilen öğünün tabağı ve günün kalori halkası"></svg>
+<form id="setup" class="stackv" hidden>
+<h2>Önce seni tanıyalım</h2>
+<p>iPhone'da önce Safari'de Paylaş → <strong>Ana Ekrana Ekle</strong>, sonra ana ekrandaki simgeden açıp bilgilerini gir. Yoksa kayıtların silinebilir.</p>
+<div class="f">
+<label for="age">Yaş<input id="age" inputmode="numeric" required></label>
+<label for="hgt">Boy (cm)<input id="hgt" inputmode="numeric" required></label>
+<label for="w0">Başlangıç kilosu<input id="w0" inputmode="decimal" required></label>
+<label for="goal">Hedef kilo<input id="goal" inputmode="decimal" required></label>
+<label class="w" for="act">Hareket<select id="act"><option value="1.2">Az: çoğunlukla oturuyorum</option><option value="1.375" selected>Hafif: yürüyüş veya haftada 1–3 spor</option><option value="1.55">Orta: haftada 3–5 spor</option><option value="1.725">Yüksek: neredeyse her gün spor</option></select></label>
+</div>
+<p id="serr" class="note" role="alert" hidden></p>
+<button class="go">Planımı hesapla</button>
+<small style="color:inherit">Hamilelik, emzirme, bir hastalık, düzenli ilaç ya da yeme bozukluğu geçmişi varsa bu planı kullanmadan önce doktora danış.</small>
+</form>
+<div id="now" class="stackv">
+<div class="nums"><p><span class="big" id="left"></span><span id="leftl"></span></p><p><strong id="tgt"></strong><br><span id="prot"></span></p></div>
+<div class="seg" id="mealseg"><button type="button" data-m="b">Kahvaltı</button><button type="button" data-m="d">Akşam yemeği</button></div>
+<div class="seg" id="opts"></div>
+<p id="msg"></p>
+</div></div></div></div>
+
+<main id="app">
+<div class="band"><div class="in two">
+<section class="stackv"><h2 id="mt"></h2>
+<div class="seg" id="vars"></div>
+<ul id="items"></ul>
+<p id="sum"></p>
+<div class="row"><button class="go" id="eat" type="button"></button><button id="rst" type="button">Gramları sıfırla</button></div>
+<small>Et ve tavuk çiğ, makarna kuru tartılır. Farklı yediysen gramı değiştir. Değerler yaklaşıktır, paketin etiketi farklıysa ona güven.</small></section>
+<section class="stackv"><h2>Başka ne yedin?</h2>
+<p>Kahve, meyve, tatlı… Yazınca akşam yemeğinin gramları kendiliğinden ayarlanır.</p>
+<form id="exf" class="row"><input id="exn" aria-label="Ne yedin" placeholder="Sütlü kahve" maxlength="40" required><input id="exk" aria-label="Kalori" inputmode="numeric" placeholder="kcal" required><button class="go">Ekle</button></form>
+<ul id="exl"></ul>
+<h2>Son 7 gün</h2><div id="wk"></div><small>Bir güne dokununca o günü açar.</small></section>
+</div></div>
+
+<div class="band" id="kilo"><div class="in stackv">
+<h2 id="kt"></h2>
+<svg id="chart" role="img" aria-label="Kilo grafiği"></svg>
+<p id="ks"></p><p id="kw" class="note" style="background:#7a2a1c" hidden></p>
+<form id="wf" class="row"><input id="wt" aria-label="Kilo" inputmode="decimal" placeholder="Bugünkü kilon, ör. 64,6" required><button class="go">Kaydet</button></form>
+<small>Haftada bir, sabah aç karnına tartıl. Günden güne 1 kg oynaması normaldir.</small>
+<details><summary>Tartı kayıtları</summary><ul id="wl"></ul></details>
+</div></div>
+
+<div class="band"><div class="in stackv">
+<h2>Yedek</h2><p>Kayıtların sadece bu telefonda, bu tarayıcıda durur. Ara sıra yedek kodunu kopyalayıp kendine mesaj at.</p>
+<div class="row"><button id="bk" type="button">Yedek kodunu kopyala</button></div>
+<details><summary>Yedekten geri yükle</summary><div class="stackv"><textarea id="bt" aria-label="Yedek kodu" placeholder="Kodu buraya yapıştır"></textarea><button id="br" type="button">Geri yükle (şimdiki kayıtların yerine geçer)</button></div></details>
+<p id="bm" role="status"></p></div></div>
+</main>
+
+<script>
+{
+/*LOGIC*/
+// 100 g: ad, kcal, protein, karbonhidrat, yağ, ev ölçüsü
+const F={
+ekmek:["Tam buğday tost ekmeği",250,11,43,3.5,g=>n1(g/28)+" dilim"],
+avokado:["Avokado",160,2,8.5,14.7,g=>g==70?"yarım":""],
+yumurta:["Yumurta",143,12.6,.7,9.5,g=>n1(g/50)+" adet"],
+labne:["Labne",190,6,4.5,16.5,g=>n1(g/20)+" yemek kaşığı"],
+suzme:["Süzme peynir",250,13,3,20.5,()=>""],
+marul:["Marul",15,1.4,2.9,.2,()=>"az"],
+roka:["Roka",25,2.6,3.7,.7,()=>"3–4 dal"],
+lavas:["Tam buğday lavaş",290,9,50,5.5,g=>n1(g/60)+" adet"],
+kasar:["Kaşar",350,25,2,27,g=>n1(g/20)+" dilim"],
+muz:["Muz",89,1.1,22.8,.3,g=>g==120?"1 orta boy":""],
+yulaf:["Yulaf",379,13,67,6.5,g=>n1(g/10)+" yemek kaşığı"],
+bal:["Bal",304,.3,82,0,g=>n1(g/14)+" tatlı kaşığı"],
+tavuk:["Tavuk göğsü (çiğ)",120,22.5,0,2.6,g=>"pişince ≈ "+r5(g*.75)+" g"],
+kiyma:["Kıyma, orta yağlı (çiğ)",215,18.6,0,15,g=>"pişince ≈ "+r5(g*.75)+" g"],
+et:["Yağsız dana eti (çiğ)",155,21.5,0,7.2,g=>"pişince ≈ "+r5(g*.7)+" g"],
+makarna:["Tam buğday makarna (kuru)",350,14,68,2.5,g=>"haşlanınca ≈ "+r5(g*2.2)+" g"],
+soya:["Soya sosu",53,8,4.9,.6,()=>"1 yemek kaşığı"],
+misir:["Mısır",90,3.2,19,1.3,g=>n1(g/15)+" yemek kaşığı"],
+domates:["Domates",18,.9,3.9,.2,()=>"1 küçük"],
+salatalik:["Salatalık",15,.7,3.6,.1,()=>"1 küçük"],
+sogan:["Soğan",40,1.1,9.3,.1,()=>"birkaç halka"],
+yag:["Zeytinyağı (pişirme + salata)",884,0,0,100,g=>n1(g/10)+" tatlı kaşığı"]};
+const n1=x=>(Math.round(x*2)/2).toLocaleString("tr-TR"),r5=x=>Math.round(x/5)*5;
+const SAL=[["domates",100],["salatalik",100],["sogan",30],["yag",10],["soya",15]];
+// malzeme: [besin, gram, adım, en az, en çok]; adımı olanlar kalori hedefine göre ayarlanır
+const TV=["tavuk",180,10,120,300],KY=["kiyma",150,10,100,240],MK=["makarna",80,5,50,190];
+const M={b:[
+{n:"Tost",v:[["labne",60,10,40,80],["suzme",45,5,30,60]],i:[["ekmek",56,28,28,112],["yumurta",150],["avokado",70],["marul",30],["roka",10]],p:[["ekmek",112,120,1,-12],["V",222,122,1,0],["yumurta",206,200,1.05,0],["yumurta",130,212,.95,40],["avokado",168,130,.8,20],["roka",76,176,.7,-40],["marul",250,166,.6,10]]},
+{n:"Lavaş",i:[["kasar",30,10,20,50],["lavas",60,30,60,120],["yumurta",200],["avokado",70],["marul",30],["roka",12]],p:[["lavas",160,112,1.15,-8],["yumurta",112,178,.95,0],["yumurta",172,212,.95,60],["avokado",226,184,.85,24],["kasar",110,232,.8,0],["roka",74,140,.6,-30],["marul",168,158,.5,0]]},
+{n:"Muzlu pankek",i:[["yulaf",60,10,40,110],["muz",120],["yumurta",100],["bal",28]],p:[["pankek",160,174,1.2,0],["muz",138,150,1,0],["muz",164,140,1,20],["muz",188,153,1,-10],["muz",84,104,.9,0],["muz",236,106,.9,0]]}],
+d:[
+{n:"Tavuklu makarna",i:[TV,MK,...SAL],p:[["makarna",122,146,1.05,0],["tavuk",206,136,1,-14],["domates",122,226,.9,0],["salatalik",162,238,1,0],["domates",202,222,.9,20],["salatalik",232,196,.9,0],["sogan",166,204,.9,10]]},
+{n:"Etli makarna",v:[KY,["et",180,10,120,280]],i:[MK,...SAL],p:[["makarna",122,146,1.05,0],["V",210,136,1,0],["domates",122,226,.9,0],["salatalik",162,238,1,0],["domates",202,222,.9,20],["salatalik",232,196,.9,0],["sogan",166,204,.9,10]]},
+{n:"Lavaş dürüm",v:[TV,KY],i:[["lavas",60,60,60,180],["misir",80,10,40,200],...SAL],p:[["lavas",160,106,1.2,-6],["V",120,172,.9,0],["misir",212,176,1.1,0],["domates",130,234,.85,0],["salatalik",170,238,.95,0],["sogan",206,228,.8,10]]}]};
+const kc=it=>it.reduce((s,[f,g])=>s+F[f][1]*g/100,0),mac=(it,c)=>it.reduce((s,[f,g])=>s+F[f][c]*g/100,0);
+const items=(m,o,v)=>{const R=M[m][o];return(R.v?[R.v[v]||R.v[0]]:[]).concat(R.i)};
+// Gramları adım adım T kaloriye yaklaştırır; en az oynatılan malzeme önce
+function fit(list,T){
+ const r=list.map(([f,g,st,lo,hi])=>({f,g,b:g,st,lo,hi}));
+ for(let n=0;n<400;n++){
+  const gap=T-kc(r.map(x=>[x.f,x.g])),d=Math.sign(gap);
+  const c=r.filter(x=>x.st&&x.g+d*x.st>=x.lo&&x.g+d*x.st<=x.hi&&Math.abs(gap-d*F[x.f][1]*x.st/100)<Math.abs(gap)-1e-6)
+   .sort((a,b)=>Math.abs(a.g-a.b)/(a.hi-a.lo)-Math.abs(b.g-b.b)/(b.hi-b.lo))[0];
+  if(!c)break;c.g+=d*c.st}
+ return r.map(x=>[x.f,x.g])}
+// Mifflin–St Jeor (kadın); %23 açık, 1300 kcal altına inmez, hedefte koruma kalorisi
+const tdee=(p,w)=>(10*w+6.25*p.h-5*p.age-161)*p.act;
+const target=(p,w)=>{const t=tdee(p,w);return Math.round((w<=p.goal?t:Math.min(t,Math.max(1300,t*.77)))/10)*10};
+const minGoal=h=>Math.ceil(18.5*(h/100)**2*10)/10;
+function sim(p,w){const a=[w];while(w>p.goal&&a.length<157){w=Math.max(p.goal,w-(tdee(p,w)-target(p,w))*7/7700);a.push(w)}return a}
+function check(p){
+ if(![p.age,p.h,p.w0,p.goal,p.act].every(Number.isFinite)||p.age<10||p.age>90||p.h<130||p.h>210||p.w0<35||p.w0>250)return"Yaş, boy ve kiloyu kontrol et.";
+ if(p.age<18)return"18 yaşından küçükler için kilo verme planı hesaplamıyorum. Bir doktor ya da diyetisyenle konuşmak en doğrusu.";
+ if(p.goal<minGoal(p.h))return"Bu boy için sağlıklı alt sınır "+minGoal(p.h).toLocaleString("tr-TR")+" kg. Hedefi bunun üstünde seç.";
+ if(p.goal>p.w0)return"Hedef kilo başlangıç kilosundan büyük olamaz.";return""}
+// Depodan ya da yapıştırılan yedekten gelen veriyi süzer
+function clean(o){
+ const D=/^\d{4}-\d\d-\d\d$/,num=(x,a,b)=>typeof x=="number"&&x>=a&&x<=b,ob=x=>x&&typeof x=="object"?x:{},s={v:1,p:null,w:[],days:{}};o=ob(o);
+ const p=ob(o.p),q={age:p.age,h:p.h,w0:p.w0,goal:p.goal,act:p.act};if(!check(q))s.p=q;
+ if(Array.isArray(o.w))s.w=o.w.filter(x=>x&&D.test(x.d)&&num(x.w,30,250)).map(x=>({d:x.d,w:x.w})).sort((a,b)=>a.d<b.d?-1:1);
+ for(const[d,x]of Object.entries(ob(o.days)))if(D.test(d)&&x){
+  const y={v:{},ov:{},log:{},ex:[]};
+  for(const m of"bd"){if([0,1,2].includes(x[m]))y[m]=x[m];
+   const l=ob(x.log)[m];if(l&&Array.isArray(l.it)&&[0,1,2].includes(l.o))y.log[m]={o:l.o,v:l.v==1?1:0,it:l.it.filter(i=>Array.isArray(i)&&Object.hasOwn(F,i[0])&&num(i[1],0,2000)).map(i=>[i[0],i[1]])}}
+  for(const[k,z]of Object.entries(ob(x.v)))if(/^[bd][012]$/.test(k))y.v[k]=z==1?1:0;
+  for(const[k,z]of Object.entries(ob(x.ov)))if(/^[bd][012][01]$/.test(k)){y.ov[k]={};for(const[f,g]of Object.entries(ob(z)))if(Object.hasOwn(F,f)&&num(g,0,2000))y.ov[k][f]=g}
+  if(Array.isArray(x.ex))y.ex=x.ex.filter(e=>e&&num(e.k,1,5000)).map(e=>({n:String(e.n).slice(0,40),k:e.k}));
+  s.days[d]=y}
+ return s}
+/*END*/
+
+const $=i=>document.getElementById(i),K="tabak-v1",tr=(x,d=0)=>x.toLocaleString("tr-TR",{maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),num=s=>/^\s*\d+([.,]\d+)?\s*$/.test(s)?+s.replace(",","."):NaN;
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dt=s=>new Date(s+"T12:00"),add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},diff=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
+const dl=(s,o={day:"numeric",month:"long"})=>dt(s).toLocaleDateString("tr-TR",o);
+let S,stored=true;try{S=clean(JSON.parse(localStorage.getItem(K)))}catch{S=clean(null)}
+let cur=iso(new Date()),today=cur,meal="b",editing=false;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));stored=true}catch{stored=false}};
+const DEF={age:30,h:165,w0:60,goal:58,act:1.375};
+const wAt=d=>{const a=S.w.filter(x=>x.d<=d);return a.length?a[a.length-1].w:(S.p||DEF).w0};
+const day=d=>S.days[d]||{v:{},ov:{},log:{},ex:[]},own=()=>S.days[cur]??=day(cur);
+const optOf=(d,m)=>{const x=day(d);return x.log[m]?.o??x[m]??(diff("2026-01-01",d)%3+3)%3};
+const exk=d=>day(d).ex.reduce((s,e)=>s+e.k,0);
+const eaten=d=>kc(day(d).log.b?.it||[])+kc(day(d).log.d?.it||[])+exk(d);
+function plan(m,o=optOf(cur,m)){
+ const x=day(cur);if(x.log[m]&&x.log[m].o==o)return{o,v:x.log[m].v,it:x.log[m].it,done:true};
+ const v=x.v[m+o]||0,T=target(S.p||DEF,wAt(cur)),ov=x.ov[m+o+v]||{};
+ const it=fit(items(m,o,v),m=="b"?T*.42:T-kc(plan("b").it)-exk(cur)).map(([f,g])=>[f,ov[f]??g]);
+ return{o,v,it,done:false,ov:Object.keys(ov).length>0}}
+
+function draw(){
+ const p=S.p||DEF,set=!S.p||editing,w=wAt(cur),T=target(p,w),e=eaten(cur),P=plan(meal),R=M[meal][P.o],x=day(cur);
+ $("setup").hidden=!set;$("now").hidden=set;$("app").hidden=!S.p;$("meb").hidden=!S.p;$("meb").textContent=editing?"Kapat":"Bilgilerim";
+ $("ttl").textContent=cur==today?"Bugünün tabağı":dl(cur)+" tabağı";
+ const c=2*Math.PI*150,f=Math.min(1,e/T),vf=R.v&&items(meal,P.o,P.v)[0][0];
+ $("plate").innerHTML=`<g fill="none" stroke-width="14"><circle cx="160" cy="160" r="150" stroke="var(--ring)"/>${f>0?`<circle cx="160" cy="160" r="150" stroke="var(--on)" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 160 160)"/>`:""}</g><circle cx="160" cy="160" r="134" fill="var(--rim)"/><circle cx="160" cy="160" r="116" fill="var(--plate)"/>`+R.p.map(([i,X,Y,s,r])=>`<use href="#${i=="V"?vf:i}" transform="translate(${X} ${Y}) rotate(${r}) scale(${s})"/>`).join("");
+ if(!S.p)return;
+ const left=T-e;
+ $("left").textContent=tr(Math.abs(left));$("leftl").textContent=left>=0?"kcal kaldı":"kcal hedefin üstünde";
+ $("tgt").textContent="Günlük hedef "+tr(T)+" kcal";
+ const all=[...(x.log.b?.it||[]),...(x.log.d?.it||[])];
+ $("prot").textContent="Protein "+tr(mac(all,2))+" / "+tr(Math.round(w*1.6/5)*5)+" g";
+ $("msg").textContent=!stored?"Bu tarayıcı kayıt tutmuyor. Gizli sekmeden çıkıp normal sekmede aç.":left<-100?"Olur böyle günler. Yarın telafi etmeye çalışma, normal planla devam et.":x.log.b&&x.log.d?"İki öğün de tamam, afiyet olsun.":"";
+ $("msg").hidden=!$("msg").textContent;
+ for(const b of $("mealseg").children)b.setAttribute("aria-pressed",b.dataset.m==meal);
+ const btn=(a,i,n,on,dis)=>`<button type="button" ${a}="${i}" aria-pressed="${on}" ${dis?"disabled":""}>${n}</button>`;
+ $("opts").innerHTML=M[meal].map((o,i)=>btn("data-o",i,o.n,i==P.o,P.done&&i!=P.o)).join("");
+ $("vars").innerHTML=R.v?R.v.map((q,i)=>btn("data-v",i,F[q[0]][0].replace(/ \(.*/,""),i==P.v,P.done&&i!=P.v)).join(""):"";$("vars").hidden=!R.v;
+ $("mt").textContent=(meal=="b"?"Kahvaltı: ":"Akşam: ")+tr(kc(P.it))+" kcal";
+ $("items").innerHTML=P.it.map(([k,g])=>`<li><span>${F[k][0]}<small>${F[k][5](g)}</small></span><small>${tr(F[k][1]*g/100)} kcal</small><label><input id="g-${k}" data-f="${k}" inputmode="numeric" value="${tr(g)}" aria-label="${F[k][0]} gram"> g</label></li>`).join("");
+ $("sum").innerHTML=`<strong>Protein ${tr(mac(P.it,2))} g</strong>, karbonhidrat ${tr(mac(P.it,3))} g, yağ ${tr(mac(P.it,4))} g`;
+ $("eat").textContent=P.done?"Yedim işaretini kaldır":"Bunu yedim";$("rst").hidden=P.done||!P.ov;
+ $("exl").innerHTML=x.ex.map((q,i)=>`<li><span>${esc(q.n)}</span><b>${tr(q.k)} kcal</b><button type="button" data-x="${i}" aria-label="${esc(q.n)} sil">Sil</button></li>`).join("");
+ $("wk").innerHTML=[6,5,4,3,2,1,0].map(n=>{const d=add(today,-n),k=eaten(d);return`<button type="button" data-d="${d}" aria-pressed="${d==cur}" aria-label="${dl(d)}, ${tr(k)} kcal"><span>${k?tr(k):"–"}</span><i style="height:${Math.min(70,k/T*55)}px"></i>${dl(d,{weekday:"short"})}</button>`}).join("");
+ weight(p)}
+
+function weight(p){
+ const a=S.w,l=a[a.length-1]||{d:today,w:p.w0},s=a[0]||l,path=sim(p,l.w),end=add(l.d,(path.length-1)*7),lost=s.w-l.w,togo=l.w-p.goal;
+ $("kt").textContent=togo<=0?tr(l.w,1)+" kg: hedefine ulaştın":tr(l.w,1)+" kg, hedefe "+tr(togo,1)+" kg";
+ $("ks").textContent=togo<=0?"Plan artık koruma kalorisine geçti. Daha fazla kilo vermene gerek yok.":(lost>0?"Başlangıçtan beri "+tr(lost,1)+" kg verdin. ":"")+(path.length<157?"Bu planla "+tr(p.goal,1)+" kg için tahmini tarih: "+dl(end,{month:"long",year:"numeric"})+".":"Hareketi biraz artırmak planı hızlandırır.");
+ const o=a.filter(x=>diff(x.d,l.d)>=14).pop(),rate=o?(o.w-l.w)/(diff(o.d,l.d)/7):0;
+ $("kw").hidden=!(rate>l.w*.01);$("kw").textContent="Haftada "+tr(rate,1)+" kg veriyorsun, bu fazla hızlı. Porsiyonları büyüt; devam ederse doktora danış.";
+ $("wl").innerHTML=a.map((x,i)=>`<li><span>${dl(x.d,{day:"numeric",month:"long",year:"numeric"})}</span><b>${tr(x.w,1)} kg</b>${a.length>1?`<button type="button" data-w="${i}" aria-label="${dl(x.d)} kaydını sil">Sil</button>`:"<span></span>"}</li>`).reverse().join("");
+ const W=$("chart").clientWidth,H=260;if(!W)return;
+ const days=Math.max(28,diff(s.d,end)),hi=Math.max(...a.map(x=>x.w),p.w0)+1,lo=Math.min(p.goal,l.w)-1.5;
+ const X=d=>14+(W-32)*d/days,Y=w=>18+(H-48)*(hi-w)/(hi-lo),pt=(d,w)=>X(d).toFixed(1)+" "+Y(w).toFixed(1),off=diff(s.d,l.d);
+ const mid=Math.round((p.w0+p.goal)/2),lines=p.w0-p.goal>=4?[mid,p.goal]:[p.goal];
+ $("chart").setAttribute("viewBox",`0 0 ${W} ${H}`);
+ $("chart").innerHTML=lines.map(w=>`<path d="M14 ${Y(w)}H${W-18}" stroke="${w==p.goal?"#ffcb2e":"#587a40"}" stroke-width="1.5"/><text x="14" y="${Y(w)-6}">${tr(w,1)} kg${w==p.goal?" hedef":""}</text>`).join("")
+ +`<path d="M${path.map((w,i)=>pt(off+i*7,w)).join("L")}" fill="none" stroke="#c9d6b4" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>`
+ +`<path d="M${a.map(x=>pt(diff(s.d,x.d),x.w)).join("L")}" fill="none" stroke="#ffcb2e" stroke-width="4" stroke-linejoin="round"/>`
+ +a.map(x=>`<circle cx="${X(diff(s.d,x.d))}" cy="${Y(x.w)}" r="5" fill="#ffcb2e"/>`).join("")
+ +`<text x="14" y="${H-6}">${dl(s.d,{day:"numeric",month:"short"})}</text><text x="${W-18}" y="${H-6}" text-anchor="end">${dl(add(s.d,days),{month:"short",year:"numeric"})}</text>`}
+
+const go=()=>{save();draw()};
+const on=(i,e,f)=>$(i).addEventListener(e,f),pick=(i,k,f)=>on(i,"click",e=>{const b=e.target.closest(`[data-${k}]`);if(b&&!b.disabled)f(b.dataset[k])});
+const fill=()=>{if(S.p){$("age").value=S.p.age;$("hgt").value=S.p.h;$("w0").value=tr(S.p.w0,1);$("goal").value=tr(S.p.goal,1);$("act").value=S.p.act}};
+on("meb","click",()=>{editing=!editing;$("serr").hidden=true;fill();draw()});
+on("setup","submit",e=>{e.preventDefault();
+ const p={age:num($("age").value),h:num($("hgt").value),w0:num($("w0").value),goal:num($("goal").value),act:+$("act").value},er=check(p);
+ $("serr").hidden=!er;$("serr").textContent=er;if(er)return;
+ if(!S.w.length)S.w.push({d:today,w:p.w0});else if(S.p&&S.p.w0!=p.w0)S.w[0].w=p.w0;
+ S.p=p;editing=false;go()});
+pick("mealseg","m",m=>{meal=m;draw()});
+pick("opts","o",o=>{own()[meal]=+o;go()});
+pick("vars","v",v=>{const o=optOf(cur,meal);own().v[meal+o]=+v;go()});
+on("items","change",e=>{const f=e.target.dataset.f,g=num(e.target.value),P=plan(meal),x=own();
+ if(g>=0&&g<=2000){if(P.done)x.log[meal].it.find(i=>i[0]==f)[1]=g;else(x.ov[meal+P.o+P.v]??={})[f]=g}go()});
+on("rst","click",()=>{const P=plan(meal);delete own().ov[meal+P.o+P.v];go()});
+on("eat","click",()=>{const P=plan(meal),x=own();if(P.done){delete x.log[meal];x[meal]=P.o}else{x.log[meal]={o:P.o,v:P.v,it:P.it};if(meal=="b"&&!x.log.d)meal="d"}go()});
+on("exf","submit",e=>{e.preventDefault();const k=num($("exk").value);if(!(k>=1&&k<=5000)){$("exk").focus();$("exk").value="";return}own().ex.push({n:$("exn").value.trim()||"Atıştırmalık",k});e.target.reset();go()});
+pick("exl","x",i=>{own().ex.splice(i,1);go()});
+pick("wk","d",d=>{cur=d;draw();scrollTo(0,0)});
+on("wf","submit",e=>{e.preventDefault();const w=num($("wt").value);if(!(w>=30&&w<=250)){$("wt").value="";$("wt").focus();return}
+ S.w=S.w.filter(x=>x.d!=today).concat({d:today,w}).sort((a,b)=>a.d<b.d?-1:1);e.target.reset();go()});
+pick("wl","w",i=>{S.w.splice(i,1);go()});
+on("bk","click",()=>{const t=JSON.stringify(S);navigator.clipboard.writeText(t).then(()=>$("bm").textContent="Kopyalandı.",()=>{$("bt").value=t;$("bt").closest("details").open=true;$("bm").textContent="Kopyalanamadı. Kod aşağıdaki kutuda, oradan elle kopyala."})});
+on("br","click",()=>{let n;try{n=clean(JSON.parse($("bt").value))}catch{}if(!n?.p){$("bm").textContent="Bu kod okunamadı, kayıtların değişmedi.";return}S=n;$("bt").value="";$("bm").textContent="Geri yüklendi.";go()});
+document.addEventListener("visibilitychange",()=>{const n=iso(new Date());if(!document.hidden&&n!=today){if(cur==today)cur=n;today=n;draw()}});
+fill();draw();const ro=new ResizeObserver(()=>S.p&&weight(S.p));ro.observe($("chart"));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#setup input,#setup select,#exn,#exk,#wt').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
